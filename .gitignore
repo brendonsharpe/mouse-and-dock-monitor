@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.log
+*.zip
+*.exe
+.env
+.venv/
+venv/
+.build/
+dist/
+settings.json
+
+app.ico

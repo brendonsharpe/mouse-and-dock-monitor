@@ -1,0 +1,74 @@
+name: Windows packages
+on:
+  workflow_dispatch:
+  push:
+    branches: ['main', 'develop/**']
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install build dependency
+        run: python -m pip install --force-reinstall -r build/requirements-build.txt
+      - name: Unit tests
+        run: python -m unittest discover -v
+      - name: Assemble redistribution notices
+        run: python build/notices.py
+      - name: Generate icon
+        run: python build/make_icon.py
+      - name: Package
+        run: python -m PyInstaller --clean --noconfirm --workpath .build --distpath dist build/MouseAndDockMonitor.spec
+      - name: Smoke test and checksum
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "$PWD\dist\MouseAndDockMonitor.exe" -ArgumentList '--smoke-test' -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw 'Smoke test timed out' }
+          if ($p.ExitCode -ne 0) { throw "Smoke test failed: $($p.ExitCode)" }
+          $version = (Get-Item dist/MouseAndDockMonitor.exe).VersionInfo.ProductVersion
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "Invalid product version: $version" }
+          "APP_VERSION=$version" | Out-File $env:GITHUB_ENV -Append
+          $hash = (Get-FileHash dist/MouseAndDockMonitor.exe -Algorithm SHA256).Hash
+          "$hash  MouseAndDockMonitor.exe" | Set-Content dist/SHA256.txt
+      - name: Install pinned Inno Setup
+        shell: pwsh
+        run: |
+          $file = Join-Path $env:RUNNER_TEMP 'innosetup-7.1.1-x64.exe'
+          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe' -OutFile $file
+          $sig = Get-AuthenticodeSignature $file
+          if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'Pyrsys B\.V\.') { throw 'Invalid Inno Setup publisher signature' }
+          $dir = Join-Path $env:RUNNER_TEMP 'Inno7'
+          $p = Start-Process $file -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=""$dir""") -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw 'Inno Setup installation failed' }
+          "INNO_ISCC=$dir\ISCC.exe" | Out-File $env:GITHUB_ENV -Append
+      - name: Compile installer
+        shell: pwsh
+        run: ./build/installer.ps1
+      - name: Installer integration smoke test
+        shell: pwsh
+        run: ./tests/installer-smoke.ps1
+      - name: Scan Windows release files before upload
+        shell: powershell
+        timeout-minutes: 6
+        run: |
+          ./build/scan.ps1 -Folder dist
+          if ((Get-Content dist/SHA256.txt).Count -ne 2) { throw "Missing checksums" }
+          foreach ($name in "MouseAndDockMonitor.exe", "MouseAndDockMonitorSetup.exe") {
+            $hash = (Get-FileHash "dist/$name").Hash
+            if ((Get-Content dist/SHA256.txt) -notcontains "$hash  $name") { throw "Checksum mismatch for $name" }
+          }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: MouseAndDockMonitor-v${{ env.APP_VERSION }}-windows-x64
+          path: |
+            dist/MouseAndDockMonitor.exe
+            dist/MouseAndDockMonitorSetup.exe
+            dist/SHA256.txt
+            dist/NOTICES.txt
+          if-no-files-found: error

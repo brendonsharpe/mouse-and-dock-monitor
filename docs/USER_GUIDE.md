@@ -1,0 +1,57 @@
+# Mouse and Dock Monitor user guide
+
+## Start monitoring
+
+For v0.8.0, install or repair the [Microsoft Visual C++ x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) if needed. The installer checks for an installed x64 runtime. Keep NOTICES.txt with the portable executable.
+
+The installer creates a Start Menu shortcut and offers desktop and startup shortcuts. For portable use, move the EXE to its permanent folder before enabling **Start with Windows**.
+
+Left-click the tray icon to open Settings. Right-click to refresh the battery reading, open **Settings** or exit. If the icon is hidden, check the tray overflow menu. Launching the app again opens Settings.
+
+## Set battery colors
+
+On **Battery**, choose how often to check the battery, charging status and device connection. Shorter intervals update readings more often.
+
+When discharging, the tray uses the same five color bands as devices in **Battery level** mode. All three tray styles animate in green while charging and show solid green with a checkmark at full charge. Charging does not override the dock or mouse lighting colors. The first matching **Above (%)** row wins. With the defaults, 81% uses green and exactly 80% uses the next row. Click a swatch to change its color or **Preview dock** to try it on the dock.
+
+## Appearance and alerts
+
+In **General**, choose System, Light or Dark. System follows the Windows app color preference. Pick a Battery, Mouse or Percentage tray icon. Choosing an icon immediately previews it in the Windows tray. Percentage displays the numeric charge with a colored bar underneath. General also controls startup and diagnostic logging.
+
+In **Notifications**, optionally enable low battery and full charge alerts. Both start off. The low alert fires while discharging at or below your threshold (20% by default) and resets after the reading rises three points above it or reaches 100%. A full alert requires a 100% reading while docked. Choose **Test notification** to send a sample without enabling either alert. Windows may deliver it silently to Action Center or Notification Center. Battery readings and thresholds use whole percentages. Only an actual full reading displays 100%.
+
+![Settings showing polling intervals, five battery colors and separate lighting controls](images/settings.png)
+
+*Both screenshots show the application dialogs rendered with Tk on Linux. Windows styling may differ.*
+
+## Configure lighting
+
+Open **Lighting** and select either device card. The dock starts in Battery level mode at 100% brightness. The mouse starts in Unmanaged mode with a stored brightness of 50%.
+
+| Mode | Behavior |
+| --- | --- |
+| Unmanaged | Leaves the device’s current lighting alone. Battery monitoring continues. |
+| Battery level | Displays the shared battery color. If the reading disappears, the mouse keeps its last battery color. The dock can breathe in a chosen color or switch off. |
+| Static | Shows a steady primary color. |
+| Breathing | Fades the primary color in and out at the device’s own speed. |
+| Random breathing | Lets the device choose changing breathing colors. |
+| Spectrum cycling | Cycles through colors automatically. |
+| Off | Turns lighting off and keeps the brightness preference for later. |
+
+![Dock lighting set to Battery level with the disconnected breathing option visible](images/dock.png)
+
+## Preview and save
+
+**If the saved mode is Unmanaged**, the app cannot read back the original lighting. Accepting the warning and previewing another mode can leave that effect on the device after you cancel. Avoid running other RGB utilities at the same time.
+
+1. Select **Preview** to try changes on the selected device. Drag the brightness slider to see live adjustments. Changes made with preview off stay in the draft.
+2. **Stop preview** restores saved managed lighting. Switching pages or devices also stops preview and keeps your edits in Settings.
+3. Choose **Save** to apply and store all drafts. Settings stays open and displays a brief confirmation. **Done** saves and closes the window. **Cancel** or closing Settings discards only edits made since the last save and restores the saved tray icon.
+
+If you exit the application during preview, it attempts to restore saved managed lighting before shutdown. A disconnected device may prevent restoration.
+
+## Upgrading from Razer Dock Monitor
+
+Exit the previous copy and run MouseAndDockMonitorSetup.exe. Setup reuses the existing installation identity, settings and startup preference. The installed process keeps the name RazerDockMonitor.exe so existing paths and pins continue working. Shortcuts managed by the installer use the new display name.
+
+For portable use, disable **Start with Windows** in the old copy before switching. Move MouseAndDockMonitor.exe and NOTICES.txt to the permanent folder, then enable startup again if desired.
