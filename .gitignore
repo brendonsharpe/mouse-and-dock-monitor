@@ -11,3 +11,14 @@ dist/
 settings.json
 
 app.ico
+
+# Local diagnostics, settings and credentials
+*.log.*
+settings.tmp
+settings.json.*
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem

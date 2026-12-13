@@ -16,7 +16,7 @@ When discharging, the tray uses the same five color bands as devices in **Batter
 
 ## Appearance and alerts
 
-In **General**, choose System, Light or Dark. System follows the Windows app color preference. Pick a Battery, Mouse or Percentage tray icon. Choosing an icon immediately previews it in the Windows tray. Percentage displays the numeric charge with a colored bar underneath. General also controls startup and diagnostic logging.
+In **General**, choose System, Light or Dark. System follows the Windows app color preference. Pick a Battery, Mouse or Percentage tray icon. Choosing an icon immediately previews it in the Windows tray. Percentage displays the numeric charge with a colored bar underneath. General also controls startup and diagnostic logging. Some errors are logged even when diagnostics are off. See [local files and log cleanup](../SECURITY.md#local-data).
 
 In **Notifications**, optionally enable low battery and full charge alerts. Both start off. The low alert fires while discharging at or below your threshold (20% by default) and resets after the reading rises three points above it or reaches 100%. A full alert requires a 100% reading while docked. Choose **Test notification** to send a sample without enabling either alert. Windows may deliver it silently to Action Center or Notification Center. Battery readings and thresholds use whole percentages. Only an actual full reading displays 100%.
 

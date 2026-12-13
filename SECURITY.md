@@ -21,4 +21,14 @@ Check each hash against the matching filename. A mismatch means the file should 
 
 ## Local data
 
-Settings and optional diagnostic logs are under `%LOCALAPPDATA%\RazerDockMonitor`. The application uses the current user's startup registration when enabled. Uninstall can leave settings and logs in place.
+Mouse and Dock Monitor reads the mouse and dock locally. It does not upload battery readings, settings or logs. Opening the project link launches GitHub in your browser.
+
+Press **Win + R** and enter `%LOCALAPPDATA%\RazerDockMonitor` to find these files.
+
+- `settings.json` stores preferences. Saving briefly uses `settings.tmp`.
+- Diagnostic logging is off by default. When enabled, it writes `monitor.log` and keeps one previous log as `monitor.log.1`.
+- Some errors can create `errors.log` even when diagnostic logging is off. Tracebacks may contain your Windows username and local file paths.
+
+Turning off logging or uninstalling the app can leave these files behind. To clear logs, exit the app from the tray and delete only the log files. Keep `settings.json` to preserve your preferences. Review any excerpts before sharing them.
+
+Enabling startup registers the app for the current Windows user.
