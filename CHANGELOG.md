@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.8.0 (unreleased)
+## v0.8.0 — First public release
 
 - The tray fill animates in green while charging and stays green with a checkmark at full charge. Discharging restores the configured battery colors.
 - Windows packages include project and third-party notices. The Microsoft Visual C++ x64 runtime is a separate prerequisite.

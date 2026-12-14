@@ -55,3 +55,16 @@ If you exit the application during preview, it attempts to restore saved managed
 Exit the previous copy and run MouseAndDockMonitorSetup.exe. Setup reuses the existing installation identity, settings and startup preference. The installed process keeps the name RazerDockMonitor.exe so existing paths and pins continue working. Shortcuts managed by the installer use the new display name.
 
 For portable use, disable **Start with Windows** in the old copy before switching. Move MouseAndDockMonitor.exe and NOTICES.txt to the permanent folder, then enable startup again if desired.
+
+## Uninstall
+
+Disable **Start with Windows**, save and exit from the tray menu. Closing Settings alone leaves the monitor running.
+
+- **Installed copy** — In Windows Settings, open **Apps**, then **Apps & features** or **Installed apps**. Select **Mouse and Dock Monitor** and choose **Uninstall**.
+- **Portable copy** — Delete the portable executable, its notices and any shortcuts you created.
+
+To keep preferences for a future installation, leave the [local data folder](../SECURITY.md#local-data) in place. To remove saved data, delete that folder only if no other copy uses it. Earlier Razer Dock Monitor versions share it.
+
+## Known limitations
+
+Only the wireless Viper Ultimate and Mouse Dock Chroma are supported. Windows 11 hardware testing is pending. Windows notification settings can silence banners. An unmanaged lighting effect cannot be read back, so previewing a change may leave the last effect on the device. The app cannot restore lighting while a device is disconnected.

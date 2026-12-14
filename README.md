@@ -4,11 +4,9 @@ Check your wireless Viper Ultimate’s battery in the Windows system tray and co
 
 ## Getting started
 
-Version 0.8.0 is a source preview. [Build on Windows](docs/DEVELOPMENT.md) or run the application with Python 3.12 x64 and Tkinter. No binary release is available here yet.
-
-1. Exit any running copy. From the repository root, run `py -3.12 src/monitor.pyw`.
-2. Left-click the tray icon to open **Settings**.
-3. Open **Lighting** and select the dock or mouse. Try **Preview**, then select **Save**.
+1. From [Releases](https://github.com/brendonsharpe/mouse-and-dock-monitor/releases), choose `MouseAndDockMonitorSetup.exe` for installation or `MouseAndDockMonitor.exe` plus `NOTICES.txt` for portable use. If no release is listed, [build from source](docs/DEVELOPMENT.md).
+2. [Check the download](SECURITY.md#downloads) and [install the x64 runtime if needed](docs/USER_GUIDE.md#start-monitoring). Exit any running copy before starting the new one.
+3. Left-click the tray icon for **Settings**. Under **Lighting**, select a device, try **Preview**, then **Save**.
 
 | Feature | What you can do |
 | --- | --- |
