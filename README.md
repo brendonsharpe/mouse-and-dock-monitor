@@ -2,7 +2,9 @@
 
 Check your wireless Viper Ultimate’s battery in the Windows system tray and control the mouse and Mouse Dock Chroma lighting without Razer Synapse.
 
-> **Exit Razer Synapse before using Mouse and Dock Monitor.** Synapse can take control of the mouse and dock, interrupting monitoring and lighting. If you lose the connection, exit Synapse from the system tray. The monitor retries automatically. You can leave Synapse installed.
+> **Fully exit Razer Synapse from the system tray.** Closing its window can leave it running and interfere with battery monitoring and lighting. The monitor reconnects automatically when Synapse exits. Uninstalling Synapse is optional.
+
+> **The installer and portable app are unsigned.** Edge may flag an uncommon download. Windows SmartScreen may show “Windows protected your PC” or “Unknown publisher.” If blocked, stop and leave protections enabled. On a managed PC, contact IT.
 
 ## Getting started
 

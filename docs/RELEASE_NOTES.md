@@ -2,7 +2,9 @@
 
 Monitor your wireless Razer Viper Ultimate from the Windows tray and control mouse and Mouse Dock Chroma lighting independently.
 
-> **Exit Razer Synapse before using Mouse and Dock Monitor.** Synapse can take control of the mouse and dock, interrupting monitoring and lighting. If you lose the connection, exit Synapse from the system tray. The monitor retries automatically. You can leave Synapse installed.
+> **Fully exit Razer Synapse from the system tray.** Closing its window can leave it running and interfere with battery monitoring and lighting. The monitor reconnects automatically when Synapse exits. Uninstalling Synapse is optional.
+
+> **The installer and portable app are unsigned.** Edge may flag an uncommon download. Windows SmartScreen may show “Windows protected your PC” or “Unknown publisher.” If blocked, stop and leave protections enabled. On a managed PC, contact IT.
 
 - Pick a battery, mouse or percentage icon. A green animation indicates charging and a checkmark indicates full charge.
 - Set low and full battery alerts, customize battery colors and preview brightness changes live.
@@ -15,7 +17,7 @@ Install the [Microsoft Visual C++ x64 Redistributable](https://learn.microsoft.c
 - **Installer** — Download and run `MouseAndDockMonitorSetup.exe`. Existing Razer Dock Monitor settings are retained.
 - **Portable** — Keep `MouseAndDockMonitor.exe` and `NOTICES.txt` together in a permanent folder.
 
-Both executables are unsigned. Edge may flag an uncommon download and SmartScreen may show “Unknown publisher.” On managed devices, ask IT for approval before installation. Compare your download with `SHA256.txt` using the [verification instructions](https://github.com/brendonsharpe/mouse-and-dock-monitor/blob/v0.8.0/SECURITY.md#downloads). If security software blocks the download, stop and report the warning.
+Compare your download with `SHA256.txt` using the [verification instructions](https://github.com/brendonsharpe/mouse-and-dock-monitor/blob/v0.8.0/SECURITY.md#downloads).
 
 ## Compatibility
 

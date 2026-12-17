@@ -2,7 +2,7 @@
 
 ## Razer Synapse
 
-> **Exit Razer Synapse before using Mouse and Dock Monitor.** Synapse can take control of the mouse and dock, interrupting monitoring and lighting. If you lose the connection, exit Synapse from the system tray. The monitor retries automatically. You can leave Synapse installed.
+> **Fully exit Razer Synapse from the system tray.** Closing its window can leave it running and interfere with battery monitoring and lighting. The monitor reconnects automatically when Synapse exits. Uninstalling Synapse is optional.
 
 If Synapse starts with Windows, disable its startup entry under **Settings → Apps → Startup**. If you no longer use Synapse, you can uninstall it under **Settings → Apps → Installed apps**. Keep it installed if you need it for other devices.
 
@@ -10,7 +10,7 @@ If Synapse starts with Windows, disable its startup entry under **Settings → A
 
 **Before running the installer or portable app**, [verify the download](../SECURITY.md#downloads). Both files are unsigned. If SmartScreen displays “Windows protected your PC,” choose **Don’t run** and review the warning. On a managed device, contact IT.
 
-For v0.8.0, install or repair the [Microsoft Visual C++ x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) if needed. The installer checks for an installed x64 runtime. Keep NOTICES.txt with the portable executable.
+For v0.8.0, install or repair the [Microsoft Visual C++ x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) if needed. The installer checks for an installed x64 runtime. If Microsoft’s setup reports `0x80070666`, another version is already installed. Leave it in place if the app runs. Keep NOTICES.txt with the portable executable.
 
 The installer creates a Start Menu shortcut and offers desktop and startup shortcuts. For portable use, move the EXE to its permanent folder before enabling **Start with Windows**.
 
