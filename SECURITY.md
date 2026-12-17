@@ -8,7 +8,11 @@ Include the release or build number, Windows version, device model, affected fil
 
 ## Downloads
 
-Windows builds are unsigned. Leave security protections enabled. If a browser or antivirus blocks a download, stop and report the warning. Never install a project-specific root certificate or add an antivirus exclusion.
+The v0.8.0 Windows executables are unsigned. Edge may report that a download “isn’t commonly downloaded.” Microsoft Defender SmartScreen may display “Windows protected your PC” and “Unknown publisher.” These messages describe reputation and publisher verification. They do not establish whether a file is safe.
+
+If Windows blocks execution, choose **Don’t run**. On a managed PC, ask IT to review the software before installation. If your antivirus names a threat, follow its quarantine guidance and include the detection name in your report.
+
+Leave security protections enabled. If a browser or antivirus blocks a download, stop and report the warning. Never install a project-specific root certificate or add an antivirus exclusion.
 
 Use the checksums from the corresponding release. Run this in PowerShell from the extracted directory.
 

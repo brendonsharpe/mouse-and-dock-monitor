@@ -17,7 +17,7 @@ Check your wireless Viper Ultimate’s battery in the Windows system tray and co
 | Brightness | Adjust each device independently from 0–100% with live preview. |
 | Reconnection | Resume monitoring automatically after USB or KVM switching. |
 
-**Compatibility** · Windows 10 and 11 x64. Hardware tested on Windows 10 with the wireless Razer Viper Ultimate and Mouse Dock Chroma. On Windows 11, monitoring and automatic reconnection were tested with Synapse closed. Further testing is pending. Wired operation and other models are unsupported.
+**Compatibility** · Windows 10 and 11 x64. Hardware tested on Windows 10 with the wireless Razer Viper Ultimate and Mouse Dock Chroma. Windows 11 x64 testing covered monitoring, startup, mouse and dock lighting, and automatic recovery after exiting Synapse. Wired operation and other models are unsupported.
 
 [User guide and screenshots](docs/USER_GUIDE.md) · [Changelog](CHANGELOG.md) · [Build and test instructions](docs/DEVELOPMENT.md) · [Security](SECURITY.md)
 

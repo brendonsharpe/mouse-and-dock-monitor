@@ -8,6 +8,8 @@ If Synapse starts with Windows, disable its startup entry under **Settings → A
 
 ## Start monitoring
 
+**Before running the installer or portable app**, [verify the download](../SECURITY.md#downloads). Both files are unsigned. If SmartScreen displays “Windows protected your PC,” choose **Don’t run** and review the warning. On a managed device, contact IT.
+
 For v0.8.0, install or repair the [Microsoft Visual C++ x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) if needed. The installer checks for an installed x64 runtime. Keep NOTICES.txt with the portable executable.
 
 The installer creates a Start Menu shortcut and offers desktop and startup shortcuts. For portable use, move the EXE to its permanent folder before enabling **Start with Windows**.
@@ -71,6 +73,10 @@ Disable **Start with Windows**, save and exit from the tray menu. Closing Settin
 
 To keep preferences for a future installation, leave the [local data folder](../SECURITY.md#local-data) in place. To remove saved data, delete that folder only if no other copy uses it. Earlier Razer Dock Monitor versions share it.
 
+## Mouse works but dock lighting does not
+
+Windows detects the mouse receiver and dock separately. If the app reports the dock as absent, bypass any extra USB hub between the computer and KVM. Try a direct USB data adapter or connect the dock directly to the computer. Once Windows detects the dock, try **Lighting → Dock → Preview** again.
+
 ## Known limitations
 
-Only the wireless Viper Ultimate and Mouse Dock Chroma are supported. Windows 11 testing is ongoing. Windows notification settings can silence banners. An unmanaged lighting effect cannot be read back, so previewing a change may leave the last effect on the device. The app cannot restore lighting while a device is disconnected.
+Only the wireless Viper Ultimate and Mouse Dock Chroma are supported. Both devices were tested on Windows 10 and 11 x64. Windows notification settings can silence banners. An unmanaged lighting effect cannot be read back, so previewing a change may leave the last effect on the device. The app cannot restore lighting while a device is disconnected.
