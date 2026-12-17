@@ -1,5 +1,11 @@
 # Mouse and Dock Monitor user guide
 
+## Razer Synapse
+
+> **Exit Razer Synapse before using Mouse and Dock Monitor.** Synapse can take control of the mouse and dock, interrupting monitoring and lighting. If you lose the connection, exit Synapse from the system tray. The monitor retries automatically. You can leave Synapse installed.
+
+If Synapse starts with Windows, disable its startup entry under **Settings → Apps → Startup**. If you no longer use Synapse, you can uninstall it under **Settings → Apps → Installed apps**. Keep it installed if you need it for other devices.
+
 ## Start monitoring
 
 For v0.8.0, install or repair the [Microsoft Visual C++ x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) if needed. The installer checks for an installed x64 runtime. Keep NOTICES.txt with the portable executable.
@@ -67,4 +73,4 @@ To keep preferences for a future installation, leave the [local data folder](../
 
 ## Known limitations
 
-Only the wireless Viper Ultimate and Mouse Dock Chroma are supported. Windows 11 hardware testing is pending. Windows notification settings can silence banners. An unmanaged lighting effect cannot be read back, so previewing a change may leave the last effect on the device. The app cannot restore lighting while a device is disconnected.
+Only the wireless Viper Ultimate and Mouse Dock Chroma are supported. Windows 11 testing is ongoing. Windows notification settings can silence banners. An unmanaged lighting effect cannot be read back, so previewing a change may leave the last effect on the device. The app cannot restore lighting while a device is disconnected.

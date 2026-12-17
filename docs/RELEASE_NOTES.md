@@ -1,6 +1,8 @@
 # Mouse and Dock Monitor v0.8.0
 
-Monitor your wireless Razer Viper Ultimate from the Windows tray and control mouse and Mouse Dock Chroma lighting independently. Synapse is optional.
+Monitor your wireless Razer Viper Ultimate from the Windows tray and control mouse and Mouse Dock Chroma lighting independently.
+
+> **Exit Razer Synapse before using Mouse and Dock Monitor.** Synapse can take control of the mouse and dock, interrupting monitoring and lighting. If you lose the connection, exit Synapse from the system tray. The monitor retries automatically. You can leave Synapse installed.
 
 - Pick a battery, mouse or percentage icon. A green animation indicates charging and a checkmark indicates full charge.
 - Set low and full battery alerts, customize battery colors and preview brightness changes live.
@@ -17,6 +19,6 @@ Both executables are unsigned. Compare your download with `SHA256.txt` using the
 
 ## Compatibility
 
-Hardware tested on Windows 10 x64. Windows 11 verification is pending. Wired operation and other models are unsupported. Windows can silence alerts. Preview cannot restore an unknown unmanaged effect.
+Hardware tested on Windows 10 x64. On Windows 11, monitoring and automatic reconnection were tested with Synapse closed. Further testing is pending. Wired operation and other models are unsupported. Windows can silence alerts. Preview cannot restore an unknown unmanaged effect.
 
 [Setup, screenshots and removal instructions](https://github.com/brendonsharpe/mouse-and-dock-monitor/blob/v0.8.0/docs/USER_GUIDE.md)

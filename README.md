@@ -2,6 +2,8 @@
 
 Check your wireless Viper Ultimate’s battery in the Windows system tray and control the mouse and Mouse Dock Chroma lighting without Razer Synapse.
 
+> **Exit Razer Synapse before using Mouse and Dock Monitor.** Synapse can take control of the mouse and dock, interrupting monitoring and lighting. If you lose the connection, exit Synapse from the system tray. The monitor retries automatically. You can leave Synapse installed.
+
 ## Getting started
 
 1. From [Releases](https://github.com/brendonsharpe/mouse-and-dock-monitor/releases), choose `MouseAndDockMonitorSetup.exe` for installation or `MouseAndDockMonitor.exe` plus `NOTICES.txt` for portable use. If no release is listed, [build from source](docs/DEVELOPMENT.md).
@@ -15,7 +17,7 @@ Check your wireless Viper Ultimate’s battery in the Windows system tray and co
 | Brightness | Adjust each device independently from 0–100% with live preview. |
 | Reconnection | Resume monitoring automatically after USB or KVM switching. |
 
-**Compatibility** · Windows 10 and 11 x64. Hardware tested on Windows 10 with the wireless Razer Viper Ultimate and Mouse Dock Chroma. Windows 11 verification is pending. Wired operation and other models are unsupported.
+**Compatibility** · Windows 10 and 11 x64. Hardware tested on Windows 10 with the wireless Razer Viper Ultimate and Mouse Dock Chroma. On Windows 11, monitoring and automatic reconnection were tested with Synapse closed. Further testing is pending. Wired operation and other models are unsupported.
 
 [User guide and screenshots](docs/USER_GUIDE.md) · [Changelog](CHANGELOG.md) · [Build and test instructions](docs/DEVELOPMENT.md) · [Security](SECURITY.md)
 
